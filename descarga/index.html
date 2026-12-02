@@ -89,7 +89,7 @@ $('f').addEventListener('submit',async ev=>{
       const ct=await (await fetch(dir+f.path)).arrayBuffer();
       const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(f.iv)},key,ct);
       const a=document.createElement('a');a.className='dl';a.download=f.name;
-      a.href=URL.createObjectURL(new Blob([pt],{type:f.name.endsWith('.pdf')?'application/pdf':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+      a.href=URL.createObjectURL(new Blob([pt],{type:f.name.endsWith('.pdf')?'application/pdf':f.name.endsWith('.zip')?'application/zip':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
       const s=document.createElement('span');s.textContent=f.name;const k=document.createElement('small');k.textContent=kb(f.size)+' ↓';
       a.append(s,k);box.append(a);
     }
